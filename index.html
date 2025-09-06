@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OB AI – Mental Health Support</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eaf6f6;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      background: #2c7873;
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    h2 {
+      color: #004445;
+      margin-top: 2rem;
+    }
+    .chatbox {
+      background: #fff;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .message {
+      margin: 0.5rem 0;
+    }
+    .user {
+      color: #2c7873;
+      font-weight: bold;
+    }
+    .bot {
+      color: #004445;
+    }
+    .typing {
+      font-style: italic;
+      color: gray;
+    }
+    .input-area {
+      margin-top: 1rem;
+      display: flex;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .input-area button {
+      margin-left: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: #2c7873;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    footer {
+      background: #004445;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OB AI – Mental Health Support</h1>
+    <p>A safe space for youths to share and find support 💚</p>
+  </header>
+
+  <main>
+    <!-- About Section -->
+    <h2>About Me & Bantama</h2>
+    <p>Hello 👋, my name is <strong>Emmanuel</strong>. I grew up in <strong>Bantama</strong>, a vibrant community in Kumasi, Ghana. 
+    While Bantama is full of energy, I’ve also seen how many young people struggle with challenges like drugs, skipping school, and feeling lost. 
+    I created OB AI as a way to raise awareness about mental health, to show that we are never alone, and to help youths in my community choose hope over despair.</p>
+    
+    <!-- Chat Section -->
+    <h2>Chat with OB AI</h2>
+    <div class="chatbox" id="chatbox">
+      <div class="message bot">Hello 👋, I'm OB AI. You can share how you're feeling, and I'll do my best to support you.</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your thoughts here...">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <!-- Resources Section -->
+    <h2>Encouragement & Resources</h2>
+    <ul>
+      <li>🌱 <strong>You matter:</strong> No matter what you are going through, your life has meaning and value.</li>
+      <li>💡 <strong>Small steps count:</strong> Even little actions, like journaling or a short walk, can bring big changes over time.</li>
+      <li>🤝 <strong>Reach out:</strong> Talking to a trusted friend, mentor, or family member can ease your burden.</li>
+      <li>🚫 <strong>Choose growth, not drugs:</strong> Replace harmful habits with sports, music, art, or learning something new.</li>
+      <li>📚 <strong>Stay focused on education:</strong> Knowledge is your key to building the future you dream of.</li>
+      <li>💙 <strong>It’s okay to ask for help:</strong> Seeking support is a sign of strength, not weakness.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>Created by Emmanuel – Bantama | OB AI © 2025</p>
+  </footer>
+
+  <script>
+    const chatbox = document.getElementById('chatbox');
+
+    function sendMessage() {
+      const input = document.getElementById('userInput');
+      const userMessage = input.value.trim();
+      if (!userMessage) return;
+
+      // Show user message
+      const userDiv = document.createElement('div');
+      userDiv.className = 'message user';
+      userDiv.textContent = "You: " + userMessage;
+      chatbox.appendChild(userDiv);
+
+      // Show typing indicator
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message typing';
+      typingDiv.textContent = "OB AI is typing...";
+      chatbox.appendChild(typingDiv);
+
+      chatbox.scrollTop = chatbox.scrollHeight;
+
+      // Delay bot reply
+      setTimeout(() => {
+        let botReply = "I'm here to listen. You're not alone. 🌱";
+        if (userMessage.toLowerCase().includes("sad")) {
+          botReply = "I'm sorry you're feeling sad 💙. It's okay to feel this way, and talking about it helps.";
+        } else if (userMessage.toLowerCase().includes("drugs")) {
+          botReply = "Struggling with drugs is tough. Remember, reaching out to a trusted friend or counselor can make a big difference.";
+        } else if (userMessage.toLowerCase().includes("school")) {
+          botReply = "Education is important, but so is your well-being. Let's think about one small step you can take today.";
+        } else if (userMessage.toLowerCase().includes("alone")) {
+          botReply = "You are never truly alone. Even in hard times, there are people who care about you and want to listen.";
+        } else if (userMessage.toLowerCase().includes("stress")) {
+          botReply = "Stress can feel heavy 😓. Try deep breathing, a short walk, or writing down your feelings to release the weight.";
+        }
+
+        // Replace typing indicator with bot reply
+        typingDiv.className = 'message bot';
+        typingDiv.textContent = "OB AI: " + botReply;
+
+        chatbox.scrollTop = chatbox.scrollHeight;
+      }, 1200); // 1.2s delay
+
+      // Clear input
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
